@@ -1,0 +1,126 @@
+<!-- <h2>Product Inventory Management System</h2>
+
+<form (ngSubmit)="submitForm()">
+  <input type="text"
+         placeholder="Product Code"
+         [(ngModel)]="product.productCode"
+         name="productCode"
+         required />
+
+  <input type="text"
+         placeholder="Product Name"
+         [(ngModel)]="product.productName"
+         name="productName"
+         required />
+
+  <input type="text"
+         placeholder="Category"
+         [(ngModel)]="product.category"
+         name="category"
+         required />
+
+  <input type="number"
+         placeholder="Price"
+         [(ngModel)]="product.price"
+         name="price"
+         required />
+
+  <button type="submit">
+    {{ isEdit ? 'Update Product' : 'Add Product' }}
+  </button>
+
+  <button type="button" (click)="resetForm()">Clear</button>
+</form>
+
+<hr>
+
+<table border="1" width="100%">
+  <thead>
+    <tr>
+      <th>Product Code</th>
+      <th>Product Name</th>
+      <th>Category</th>
+      <th>Price</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let p of products">
+      <td>{{ p.productCode }}</td>
+      <td>{{ p.productName }}</td>
+      <td>{{ p.category }}</td>
+      <td>{{ p.price }}</td>
+      <td>
+        <button (click)="editProduct(p)">Edit</button>
+        <button (click)="deleteProduct(p._id!)">Delete</button>
+      </td>
+    </tr>
+  </tbody>
+</table> -->
+<div class="container">
+  <h2>Product Inventory Management System</h2>
+
+  <form (ngSubmit)="submitForm()">
+    <input type="text"
+           placeholder="Product Code"
+           [(ngModel)]="product.productCode"
+           name="productCode"
+           required />
+
+    <input type="text"
+           placeholder="Product Name"
+           [(ngModel)]="product.productName"
+           name="productName"
+           required />
+
+    <input type="text"
+           placeholder="Category"
+           [(ngModel)]="product.category"
+           name="category"
+           required />
+
+    <input type="number"
+           placeholder="Price"
+           [(ngModel)]="product.price"
+           name="price"
+           required />
+
+    <button type="submit">
+      {{ isEdit ? 'Update Product' : 'Add Product' }}
+    </button>
+
+    <button type="button" (click)="resetForm()">Clear</button>
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Product Code</th>
+        <th>Product Name</th>
+        <th>Category</th>
+        <th>Price</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let p of products">
+        <td>{{ p.productCode }}</td>
+        <td>{{ p.productName }}</td>
+        <td>{{ p.category }}</td>
+        <td>{{ p.price }}</td>
+        <td>
+          <button class="action-btn edit-btn"
+                  (click)="editProduct(p)">
+            Edit
+          </button>
+          <button class="action-btn delete-btn"
+                  (click)="deleteProduct(p._id!)">
+            Delete
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
